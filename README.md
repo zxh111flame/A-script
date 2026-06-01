@@ -1,2 +1,59 @@
-# A-script
-A script for automatically generating comments on the educational administration website of Southwest Jiaotong University
+# 西南交大课程评价自动填写
+
+适用于 `jwc.swjtu.edu.cn` 教务系统的课程评价页面，一键自动完成所有未评课程。
+
+## 功能
+
+- 自动扫描列表页所有「填写问卷」链接
+- 默认全选 5 分（A 档），自动填写文本题评语
+- 利用「提交失败 → 返回 → 重试」机制绕过最小填写时间限制
+- 全部完成后自动点击「查看成绩」
+- 纯本地运行，不上传账号密码
+
+## 安装步骤
+
+### 1. 安装 Tampermonkey 扩展
+
+- Chrome / Edge：在扩展商店搜索 **Tampermonkey** 并安装
+- 或访问：https://www.tampermonkey.net/
+image.png
+### 2. 导入脚本
+
+1. 点击浏览器右上角 Tampermonkey 图标 → **添加新脚本**
+2. 删除编辑器中的默认内容
+3. 打开本目录下的 `swjtu-auto-evaluate.user.js`，**全选复制**粘贴进去
+4. 按 `Ctrl + S` 保存
+
+### 3. 使用
+
+1. 登录教务系统：https://jwc.swjtu.edu.cn/vatuu/UserFramework
+2. 左侧菜单进入 **课程评价**（就是你截图那个列表页）
+3. 页面右上角会出现 **「✨ 课程评价助手」** 悬浮面板
+4. 点击 **「🚀 开始全自动评价」**，确认后等待即可
+
+> 如果右上角没有出现面板：在课程列表区域 **右键 → 在新标签页中打开**，在新标签页里操作。
+
+## 自定义评语
+
+编辑脚本顶部的 `COMMENTS` 数组：
+
+```javascript
+COMMENTS: [
+    '老师授课认真负责，知识点讲解清晰',  // 第一个文本题
+    '课程内容充实，收获良多',
+    '无',                                  // 第二个文本题
+    '暂无建议'
+]
+```
+
+## 注意事项
+
+- 请在本学期评价开放期间使用
+- 脚本仅用于减少重复操作，评价内容请自行负责
+- 若教务系统页面结构更新导致失效，可在问卷详情页使用 **「⚡ 仅填写当前页」** 半自动模式
+
+## 文件说明
+
+| 文件 | 说明 |
+|------|------|
+| `swjtu-auto-evaluate.user.js` | Tampermonkey 油猴脚本（推荐使用） |
